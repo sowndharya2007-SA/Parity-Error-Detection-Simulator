@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parity Error Detection Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Parity-Based Error Detection Simulator</h1>
+    <p>Generating Even and Odd Parity and Detecting Transmission Errors</p>
+
+    <div class="card">
+
+        <label>Enter Binary Data</label>
+        <input type="text" id="data" placeholder="Example: 1011001">
+
+        <label>Select Parity</label>
+        <select id="parity">
+            <option value="even">Even Parity</option>
+            <option value="odd">Odd Parity</option>
+        </select>
+
+        <button onclick="generateParity()">Generate Parity</button>
+
+    </div>
+
+    <div class="card">
+        <h2>Transmission Data</h2>
+
+        <p>Original Data: <span id="original">-</span></p>
+        <p>Parity Bit: <span id="parityBit">-</span></p>
+        <p>Transmitted Data: <span id="transmitted">-</span></p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Error Simulation</h2>
+
+        <button onclick="introduceError()">Introduce Transmission Error</button>
+
+        <p>Received Data: <span id="received">-</span></p>
+<p>Changed Bit Position: <span id="errorPosition">-</span></p>
+<p id="result"></p>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
